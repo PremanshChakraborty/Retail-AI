@@ -1,0 +1,156 @@
+[
+  {
+    "storeId": "STR-001",
+    "name": "Zara — Select Citywalk",
+    "type": "large",
+    "address": "A-3, District Centre, Saket, New Delhi - 110017",
+    "city": "New Delhi",
+    "coordinates": { "lat": 28.5277, "lng": 77.2189 },
+    "hours": {
+      "Mon": "10:00-22:00",
+      "Tue": "10:00-22:00",
+      "Wed": "10:00-22:00",
+      "Thu": "10:00-22:00",
+      "Fri": "10:00-23:00",
+      "Sat": "10:00-23:00",
+      "Sun": "10:00-22:00"
+    },
+    "phone": "+91-11-40504000",
+    "aisleMap": {
+      "Aisle 1": "Enter main doors, turn left — Women's Western Dresses and Tops on both sides",
+      "Aisle 2": "Continue past Aisle 1 — Women's Western Bottoms and Co-ords",
+      "Aisle 3": "Turn right at the central pillar — Women's Ethnic Kurtas and Salwar Sets",
+      "Aisle 4": "Walk straight past cashier, third section on right — Accessories and Jewellery",
+      "Aisle 5": "Ground floor rear — Men's Shirts and T-Shirts",
+      "Aisle 6": "Ground floor rear right — Men's Trousers, Suits and Ethnic",
+      "Aisle 7": "First floor via escalator, immediate left — Footwear (Women's)",
+      "Aisle 8": "First floor via escalator, immediate right — Footwear (Men's)"
+    }
+  },
+  {
+    "storeId": "STR-002",
+    "name": "H&M — DLF Promenade",
+    "type": "large",
+    "address": "Vasant Kunj, Nelson Mandela Road, New Delhi - 110037",
+    "city": "New Delhi",
+    "coordinates": { "lat": 28.5393, "lng": 77.1572 },
+    "hours": {
+      "Mon": "10:00-22:00",
+      "Tue": "10:00-22:00",
+      "Wed": "10:00-22:00",
+      "Thu": "10:00-22:00",
+      "Fri": "10:00-23:00",
+      "Sat": "10:00-23:00",
+      "Sun": "10:00-22:00"
+    },
+    "phone": "+91-11-46047200",
+    "aisleMap": {
+      "Aisle 1": "Ground floor, main entrance left wing — Women's Dresses, Tops and Blouses",
+      "Aisle 2": "Ground floor, main entrance right wing — Women's Bottoms, Jeans and Co-ords",
+      "Aisle 3": "Ground floor central — Women's Ethnic and Fusion Wear",
+      "Aisle 4": "Ground floor rear — Bags, Belts, Sunglasses and Accessories",
+      "Aisle 5": "First floor left — Men's T-Shirts, Polos and Casual Shirts",
+      "Aisle 6": "First floor centre — Men's Trousers, Jeans and Suits",
+      "Aisle 7": "First floor right — Footwear section (Women's and Men's combined)",
+      "Aisle 8": "First floor rear — Jewellery, Scarves and Hair Accessories"
+    }
+  },
+  {
+    "storeId": "STR-003",
+    "name": "Mango — Ambience Mall Vasant Kunj",
+    "type": "large",
+    "address": "Level 2, Ambience Mall, NH8, Vasant Kunj, New Delhi - 110070",
+    "city": "New Delhi",
+    "coordinates": { "lat": 28.5439, "lng": 77.1573 },
+    "hours": {
+      "Mon": "10:00-22:00",
+      "Tue": "10:00-22:00",
+      "Wed": "10:00-22:00",
+      "Thu": "10:00-22:00",
+      "Fri": "10:00-23:00",
+      "Sat": "10:00-23:00",
+      "Sun": "10:00-22:00"
+    },
+    "phone": "+91-11-42050000",
+    "aisleMap": {
+      "Aisle 1": "Entry level right — Women's Dresses (Casual and Evening)",
+      "Aisle 2": "Entry level left — Women's Tops, Blouses and Camisoles",
+      "Aisle 3": "Entry level rear — Women's Bottoms, Skirts and Trousers",
+      "Aisle 4": "Central island displays — Co-ord Sets and Limited Edition Collections",
+      "Aisle 5": "Side wall racks — Bags and Accessories",
+      "Aisle 6": "Rear section partition — Men's Shirts, T-Shirts and Polos",
+      "Aisle 7": "Rear section right — Men's Trousers and Outerwear",
+      "Aisle 8": "Near checkout counters — Jewellery, Belts, Sunglasses and Scarves"
+    }
+  },
+  {
+    "storeId": "STR-004",
+    "name": "Fabindia — Connaught Place",
+    "type": "small",
+    "address": "N-14, Connaught Place, New Delhi - 110001",
+    "city": "New Delhi",
+    "coordinates": { "lat": 28.6315, "lng": 77.2196 },
+    "hours": {
+      "Mon": "10:30-20:30",
+      "Tue": "10:30-20:30",
+      "Wed": "10:30-20:30",
+      "Thu": "10:30-20:30",
+      "Fri": "10:30-20:30",
+      "Sat": "10:30-20:30",
+      "Sun": "11:00-20:00"
+    },
+    "phone": "+91-11-23413976",
+    "aisleMap": {
+      "Aisle 1": "Ground floor front — Women's Ethnic Kurtas (Straight, A-line, Anarkali)",
+      "Aisle 2": "Ground floor rear — Women's Salwar Sets, Dupattas and Lehengas",
+      "Aisle 3": "First floor left — Men's Ethnic Kurtas, Nehru Jackets and Sherwanis",
+      "Aisle 4": "First floor right — Accessories: Ethnic Bags, Jewellery, Juttis and Kolhapuris"
+    }
+  },
+  {
+    "storeId": "STR-005",
+    "name": "And — Lajpat Nagar",
+    "type": "small",
+    "address": "Central Market, Lajpat Nagar II, New Delhi - 110024",
+    "city": "New Delhi",
+    "coordinates": { "lat": 28.5677, "lng": 77.2430 },
+    "hours": {
+      "Mon": "11:00-21:00",
+      "Tue": "11:00-21:00",
+      "Wed": "11:00-21:00",
+      "Thu": "11:00-21:00",
+      "Fri": "11:00-21:00",
+      "Sat": "10:00-21:30",
+      "Sun": "10:00-21:30"
+    },
+    "phone": "+91-98100-12345",
+    "aisleMap": {
+      "Aisle 1": "Main floor left — Women's Fusion Kurtas and Western Dresses",
+      "Aisle 2": "Main floor right — Women's Tops, Palazzos and Co-ord Sets",
+      "Aisle 3": "Rear wall — Accessories: Bags, Jewellery and Scarves"
+    }
+  },
+  {
+    "storeId": "STR-006",
+    "name": "The Label Life — Khan Market",
+    "type": "small",
+    "address": "Shop 4, Khan Market, New Delhi - 110003",
+    "city": "New Delhi",
+    "coordinates": { "lat": 28.6012, "lng": 77.2274 },
+    "hours": {
+      "Mon": "11:00-20:30",
+      "Tue": "11:00-20:30",
+      "Wed": "11:00-20:30",
+      "Thu": "11:00-20:30",
+      "Fri": "11:00-20:30",
+      "Sat": "10:30-21:00",
+      "Sun": "11:00-20:00"
+    },
+    "phone": "+91-11-24617734",
+    "aisleMap": {
+      "Aisle 1": "Entrance display — Curated Women's Dresses, Blouses and Co-ords",
+      "Aisle 2": "Central racks — Women's Ethnic: Kurtas and Salwar Sets",
+      "Aisle 3": "Wall shelves — Accessories: Bags, Jewellery, Sunglasses and Footwear"
+    }
+  }
+]

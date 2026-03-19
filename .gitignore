@@ -1,0 +1,5 @@
+/node_modules
+.env
+
+/orchestrator/node_modules
+/orchestrator/.env
