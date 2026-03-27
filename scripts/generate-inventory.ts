@@ -74,7 +74,7 @@ interface Store {
   coordinates: { lat: number; lng: number };
   hours: Record<string, string>;
   phone: string;
-  aisleMap: Record<string, string>;
+  aisleMap: Record<string, { description: string; directions: string }>;
 }
 
 // ---------- Helpers ----------

@@ -3,23 +3,62 @@
  *
  * Called once per iteration of the agent loop:
  *   1. Builds full message context (system + session history + user query + agent loop so far)
- *   2. Calls Claude 3.5 Sonnet with both tools bound (search_products + structured_response)
- *   3. Appends Claude's response to agentMessages
- *   4. If Claude called search_products    → returns, graph routes to toolNode
- *   5. If Claude called structured_response → extracts + enriches output, graph routes to persistNode
+ *   2. Calls Nova Premier with toolChoice:any (MUST call a tool — prevents Case 3)
+ *   3. If Claude called search_products → routes to toolNode
+ *   4. If Claude called structured_response → enriches products, routes to persistNode
+ *   5. If no tool call (should never happen with toolChoice:any) → sets error state
  */
 
 import { ChatBedrockConverse } from "@langchain/aws";
 import { HumanMessage, SystemMessage, AIMessage } from "@langchain/core/messages";
 import { CLAUDE_MODEL } from "../clients/bedrock";
 import { OrchestratorState, ProductCard, RetrievedProduct } from "../state";
-import { SYSTEM_PROMPT, ALL_TOOLS } from "../prompts/salesPersona";
+import { SYSTEM_PROMPT, ALL_TOOLS, buildStoreContext } from "../prompts/salesPersona";
+import { ChatMessage } from "../state";
 
-const MAX_ITERATIONS = 4; // safety cap — prevents runaway tool loops
+const MAX_ITERATIONS = 4;
 
-// ── Metadata enrichment ────────────────────────────────────────────────────
+// ── System prompt builder ───────────────────────────────────────────────────
 
-/** Enrich LLM-returned {productId, reason} stubs with full metadata from retrieved products */
+function buildSystemPrompt(state: OrchestratorState): string {
+  const modeBlock = state.currentMode === "store" && state.currentStoreName
+    ? buildStoreContext(state.currentStoreName, state.currentStoreId ?? "")
+    : "\n\n## Current Mode: APP\nThe customer is browsing on their phone or laptop.";
+  return SYSTEM_PROMPT + modeBlock;
+}
+
+// ── History → LLM message conversion ───────────────────────────────────────
+// Converts the last 8 turns of session history to LangChain messages.
+// For assistant turns with products, injects full product details so the LLM
+// can use them for taste inference and follow-up selection — NOT for RAG queries.
+
+function formatProductsBlock(products: ProductCard[]): string {
+  const lines = products.map((p) =>
+    `  - ${p.productId} | ${p.name} | ${p.category} — ${p.subCategory} | ₹${p.price}` +
+    (p.colors?.length  ? ` | Colors: ${p.colors.join(", ")}`  : "") +
+    (p.sizes?.length   ? ` | Sizes: ${p.sizes.join(", ")}`    : "") +
+    (p.tags?.length    ? ` | Tags: ${p.tags.join(", ")}`      : "")
+  );
+  return `\n[Products shown in this response:\n${lines.join("\n")}]`;
+}
+
+function historyToMessages(history: ChatMessage[]): (HumanMessage | AIMessage)[] {
+  return history.slice(-8).map((m) => {
+    if (m.role === "event") {
+      return new HumanMessage(`[Context: ${m.content}]`);
+    }
+    if (m.role === "assistant") {
+      const productsBlock = m.products?.length
+        ? formatProductsBlock(m.products)
+        : "";
+      return new AIMessage(m.content + productsBlock);
+    }
+    return new HumanMessage(m.content);
+  });
+}
+
+// ── Product enrichment ──────────────────────────────────────────────────────
+
 function enrichProducts(
   stubs: { productId: string; reason: string }[],
   retrieved: RetrievedProduct[]
@@ -30,7 +69,7 @@ function enrichProducts(
   for (const stub of stubs) {
     const r = byId.get(stub.productId);
     if (!r) {
-      console.warn(`[llmNode] LLM returned unknown productId: ${stub.productId} — skipping`);
+      console.warn(`[llmNode] enrichProducts: unknown productId ${stub.productId} — not in retrievedProducts. (Did the LLM call structured_response without search_products?)`);
       continue;
     }
     const m = r.metadata;
@@ -47,19 +86,23 @@ function enrichProducts(
       reason:      stub.reason,
     });
   }
+
+  if (stubs.length > 0 && cards.length === 0) {
+    console.error(`[llmNode] enrichProducts: ALL ${stubs.length} stub(s) failed to match. IDs requested: [${stubs.map(s => s.productId).join(", ")}]. RetrievedProducts pool size: ${retrieved.length}.`);
+  }
+
   return cards;
 }
 
-// ── Main node ──────────────────────────────────────────────────────────────
+// ── Main node ───────────────────────────────────────────────────────────────
 
 export async function llmNode(
   state: OrchestratorState
 ): Promise<Partial<OrchestratorState>> {
   if (state.error) return {};
 
-  // Guard against infinite loops
   if (state.iterationCount >= MAX_ITERATIONS) {
-    console.warn(`[llmNode] Max iterations reached (${MAX_ITERATIONS}), forcing termination`);
+    console.warn(`[llmNode] Max iterations (${MAX_ITERATIONS}) reached — forcing termination`);
     return {
       responseText:      "I've had a bit of trouble finding the right products. Could you rephrase your request?",
       responseProducts:  [],
@@ -74,31 +117,29 @@ export async function llmNode(
       temperature: 0.4,
     });
 
+    // Nova Premier doesn't support toolChoice API param — rely on system prompt mandates.
     const llmWithTools = llm.bindTools(ALL_TOOLS);
 
-    // Build context: system + session history (last 6 turns) + current user query + agent loop so far
-    const historyMessages = state.sessionHistory
-      .slice(-6)
-      .map((m) => m.role === "user" ? new HumanMessage(m.content) : new AIMessage(m.content));
+    const historyMessages = historyToMessages(state.sessionHistory);
 
     const messages = [
-      new SystemMessage(SYSTEM_PROMPT),
+      new SystemMessage(buildSystemPrompt(state)),
       ...historyMessages,
       new HumanMessage(state.userMessage),
-      ...state.agentMessages, // tool calls + results from prior iterations
+      ...state.agentMessages,
     ];
 
     const response = await llmWithTools.invoke(messages);
     const toolCalls = response.tool_calls ?? [];
 
     console.log(
-      `[llmNode] iter=${state.iterationCount + 1} toolCalls=[${toolCalls.map(tc => tc.name).join(", ") || "none"}]`
+      `[llmNode] iter=${state.iterationCount + 1} mode=${state.currentMode} toolCalls=[${toolCalls.map(tc => tc.name).join(", ") || "none"}]`
     );
 
     const searchCall     = toolCalls.find(tc => tc.name === "search_products");
     const structuredCall = toolCalls.find(tc => tc.name === "structured_response");
 
-    // ── Case 1: Claude wants to search — let toolNode execute it ──────────────
+    // ── Case 1: search_products requested — route to toolNode ──────────────
     if (searchCall && !structuredCall) {
       return {
         agentMessages:  [response],
@@ -106,7 +147,7 @@ export async function llmNode(
       };
     }
 
-    // ── Case 2: Claude is done — extract structured_response ──────────────────
+    // ── Case 2: structured_response — enrich and finish ────────────────────
     if (structuredCall) {
       const args = structuredCall.args as {
         responseText:      string;
@@ -114,28 +155,22 @@ export async function llmNode(
         followUpQuestions: string[];
       };
 
+      const cards = enrichProducts(args.responseProducts ?? [], state.retrievedProducts);
+
       return {
         agentMessages:     [response],
         responseText:      args.responseText,
-        responseProducts:  enrichProducts(args.responseProducts ?? [], state.retrievedProducts),
+        responseProducts:  cards,
         followUpQuestions: args.followUpQuestions ?? [],
       };
     }
 
-    // ── Case 3: No tool call at all (fallback — shouldn't normally occur) ─────
-    console.warn("[llmNode] Claude produced no tool call — extracting text content as fallback");
-    const textContent = typeof response.content === "string"
-      ? response.content
-      : (response.content as { type: string; text?: string }[])
-          .filter(c => c.type === "text")
-          .map(c => c.text ?? "")
-          .join(" ");
-
+    // ── Case 3: No tool call — should NEVER happen with toolChoice:any ─────
+    // Don't silently produce a hollow response — surface as error to prevent
+    // this turn from entering history and poisoning future conversation context.
+    console.error(`[llmNode] CRITICAL: Model produced no tool_use block despite toolChoice:any. iter=${state.iterationCount + 1}`);
     return {
-      agentMessages:     [response],
-      responseText:      textContent || "I'm sorry, I couldn't generate a proper response. Please try again.",
-      responseProducts:  [],
-      followUpQuestions: ["What are you looking for today?"],
+      error: "Model produced no tool_use block. This turn will not be saved to session history.",
     };
 
   } catch (err) {

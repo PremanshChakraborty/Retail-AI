@@ -1,0 +1,156 @@
+{
+  "/RetailAiStack/SessionTable": [
+    {
+      "type": "aws:cdk:hasPhysicalName",
+      "data": {
+        "Ref": "SessionTableA016F679"
+      }
+    }
+  ],
+  "/RetailAiStack/UserProfileTable": [
+    {
+      "type": "aws:cdk:hasPhysicalName",
+      "data": {
+        "Ref": "UserProfileTable61BB5480"
+      }
+    }
+  ],
+  "/RetailAiStack/OrchestratorUrl": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "OrchestratorUrl"
+    }
+  ],
+  "/RetailAiStack/ProfileApiUrl": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "ProfileApiUrl"
+    }
+  ],
+  "/RetailAiStack/UserPoolId": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "UserPoolId"
+    }
+  ],
+  "/RetailAiStack/UserPoolClientId": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "UserPoolClientId"
+    }
+  ],
+  "/RetailAiStack/BootstrapVersion": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "BootstrapVersion"
+    }
+  ],
+  "/RetailAiStack/CheckBootstrapVersion": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "CheckBootstrapVersion"
+    }
+  ],
+  "/RetailAiStack/RetailAiUserPool/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "RetailAiUserPool6B7FBBB9"
+    }
+  ],
+  "/RetailAiStack/RetailAiWebClient/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "RetailAiWebClientA034EBD6"
+    }
+  ],
+  "/RetailAiStack/SessionTable/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "SessionTableA016F679"
+    }
+  ],
+  "/RetailAiStack/UserProfileTable/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "UserProfileTable61BB5480"
+    }
+  ],
+  "/RetailAiStack/OrchestratorFn/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "OrchestratorFn6F7CE538"
+    }
+  ],
+  "/RetailAiStack/OrchestratorFn/invoke-function-url": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "OrchestratorFninvokefunctionurl9A4A157F"
+    }
+  ],
+  "/RetailAiStack/OrchestratorFn/invoke-function": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "OrchestratorFninvokefunctionF266545B"
+    }
+  ],
+  "/RetailAiStack/ProfileApiFn/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "ProfileApiFnB67256C1"
+    }
+  ],
+  "/RetailAiStack/ProfileApiFn/invoke-function-url": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "ProfileApiFninvokefunctionurlFD213F39"
+    }
+  ],
+  "/RetailAiStack/ProfileApiFn/invoke-function": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "ProfileApiFninvokefunction35857DF3"
+    }
+  ],
+  "/RetailAiStack/CDKMetadata/Default": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "CDKMetadata"
+    }
+  ],
+  "/RetailAiStack/OrchestratorFn/ServiceRole/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "OrchestratorFnServiceRoleF6A73FA9"
+    }
+  ],
+  "/RetailAiStack/OrchestratorFn/FunctionUrl/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "OrchestratorFnFunctionUrlFCFE1AC2"
+    }
+  ],
+  "/RetailAiStack/ProfileApiFn/ServiceRole/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "ProfileApiFnServiceRole0AA96A67"
+    }
+  ],
+  "/RetailAiStack/ProfileApiFn/FunctionUrl/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "ProfileApiFnFunctionUrl14E4A44A"
+    }
+  ],
+  "/RetailAiStack/OrchestratorFn/ServiceRole/DefaultPolicy/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "OrchestratorFnServiceRoleDefaultPolicy7E0BC1A8"
+    }
+  ],
+  "/RetailAiStack/ProfileApiFn/ServiceRole/DefaultPolicy/Resource": [
+    {
+      "type": "aws:cdk:logicalId",
+      "data": "ProfileApiFnServiceRoleDefaultPolicy23FC3224"
+    }
+  ]
+}

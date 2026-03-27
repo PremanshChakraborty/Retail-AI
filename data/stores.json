@@ -17,14 +17,14 @@
     },
     "phone": "+91-11-40504000",
     "aisleMap": {
-      "Aisle 1": "Enter main doors, turn left — Women's Western Dresses and Tops on both sides",
-      "Aisle 2": "Continue past Aisle 1 — Women's Western Bottoms and Co-ords",
-      "Aisle 3": "Turn right at the central pillar — Women's Ethnic Kurtas and Salwar Sets",
-      "Aisle 4": "Walk straight past cashier, third section on right — Accessories and Jewellery",
-      "Aisle 5": "Ground floor rear — Men's Shirts and T-Shirts",
-      "Aisle 6": "Ground floor rear right — Men's Trousers, Suits and Ethnic",
-      "Aisle 7": "First floor via escalator, immediate left — Footwear (Women's)",
-      "Aisle 8": "First floor via escalator, immediate right — Footwear (Men's)"
+      "Aisle 1": { "description": "Women's Western Dresses and Tops", "directions": "Enter main doors, turn left" },
+      "Aisle 2": { "description": "Women's Western Bottoms and Co-ords", "directions": "Continue past Aisle 1" },
+      "Aisle 3": { "description": "Women's Ethnic Kurtas and Salwar Sets", "directions": "Turn right at the central pillar" },
+      "Aisle 4": { "description": "Accessories and Jewellery", "directions": "Walk straight past cashier, third section on right" },
+      "Aisle 5": { "description": "Men's Shirts and T-Shirts", "directions": "Ground floor rear" },
+      "Aisle 6": { "description": "Men's Trousers, Suits and Ethnic", "directions": "Ground floor rear right" },
+      "Aisle 7": { "description": "Footwear (Women's)", "directions": "First floor via escalator, immediate left" },
+      "Aisle 8": { "description": "Footwear (Men's)", "directions": "First floor via escalator, immediate right" }
     }
   },
   {
@@ -45,14 +45,14 @@
     },
     "phone": "+91-11-46047200",
     "aisleMap": {
-      "Aisle 1": "Ground floor, main entrance left wing — Women's Dresses, Tops and Blouses",
-      "Aisle 2": "Ground floor, main entrance right wing — Women's Bottoms, Jeans and Co-ords",
-      "Aisle 3": "Ground floor central — Women's Ethnic and Fusion Wear",
-      "Aisle 4": "Ground floor rear — Bags, Belts, Sunglasses and Accessories",
-      "Aisle 5": "First floor left — Men's T-Shirts, Polos and Casual Shirts",
-      "Aisle 6": "First floor centre — Men's Trousers, Jeans and Suits",
-      "Aisle 7": "First floor right — Footwear section (Women's and Men's combined)",
-      "Aisle 8": "First floor rear — Jewellery, Scarves and Hair Accessories"
+      "Aisle 1": { "description": "Women's Dresses, Tops and Blouses", "directions": "Ground floor, main entrance left wing" },
+      "Aisle 2": { "description": "Women's Bottoms, Jeans and Co-ords", "directions": "Ground floor, main entrance right wing" },
+      "Aisle 3": { "description": "Women's Ethnic and Fusion Wear", "directions": "Ground floor central" },
+      "Aisle 4": { "description": "Bags, Belts, Sunglasses and Accessories", "directions": "Ground floor rear" },
+      "Aisle 5": { "description": "Men's T-Shirts, Polos and Casual Shirts", "directions": "First floor left" },
+      "Aisle 6": { "description": "Men's Trousers, Jeans and Suits", "directions": "First floor centre" },
+      "Aisle 7": { "description": "Footwear (Women's and Men's combined)", "directions": "First floor right" },
+      "Aisle 8": { "description": "Jewellery, Scarves and Hair Accessories", "directions": "First floor rear" }
     }
   },
   {
@@ -73,14 +73,14 @@
     },
     "phone": "+91-11-42050000",
     "aisleMap": {
-      "Aisle 1": "Entry level right — Women's Dresses (Casual and Evening)",
-      "Aisle 2": "Entry level left — Women's Tops, Blouses and Camisoles",
-      "Aisle 3": "Entry level rear — Women's Bottoms, Skirts and Trousers",
-      "Aisle 4": "Central island displays — Co-ord Sets and Limited Edition Collections",
-      "Aisle 5": "Side wall racks — Bags and Accessories",
-      "Aisle 6": "Rear section partition — Men's Shirts, T-Shirts and Polos",
-      "Aisle 7": "Rear section right — Men's Trousers and Outerwear",
-      "Aisle 8": "Near checkout counters — Jewellery, Belts, Sunglasses and Scarves"
+      "Aisle 1": { "description": "Women's Dresses (Casual and Evening)", "directions": "Entry level right" },
+      "Aisle 2": { "description": "Women's Tops, Blouses and Camisoles", "directions": "Entry level left" },
+      "Aisle 3": { "description": "Women's Bottoms, Skirts and Trousers", "directions": "Entry level rear" },
+      "Aisle 4": { "description": "Co-ord Sets and Limited Edition Collections", "directions": "Central island displays" },
+      "Aisle 5": { "description": "Bags and Accessories", "directions": "Side wall racks" },
+      "Aisle 6": { "description": "Men's Shirts, T-Shirts and Polos", "directions": "Rear section partition" },
+      "Aisle 7": { "description": "Men's Trousers and Outerwear", "directions": "Rear section right" },
+      "Aisle 8": { "description": "Jewellery, Belts, Sunglasses and Scarves", "directions": "Near checkout counters" }
     }
   },
   {
@@ -101,10 +101,10 @@
     },
     "phone": "+91-11-23413976",
     "aisleMap": {
-      "Aisle 1": "Ground floor front — Women's Ethnic Kurtas (Straight, A-line, Anarkali)",
-      "Aisle 2": "Ground floor rear — Women's Salwar Sets, Dupattas and Lehengas",
-      "Aisle 3": "First floor left — Men's Ethnic Kurtas, Nehru Jackets and Sherwanis",
-      "Aisle 4": "First floor right — Accessories: Ethnic Bags, Jewellery, Juttis and Kolhapuris"
+      "Aisle 1": { "description": "Women's Ethnic Kurtas (Straight, A-line, Anarkali)", "directions": "Ground floor front" },
+      "Aisle 2": { "description": "Women's Salwar Sets, Dupattas and Lehengas", "directions": "Ground floor rear" },
+      "Aisle 3": { "description": "Men's Ethnic Kurtas, Nehru Jackets and Sherwanis", "directions": "First floor left" },
+      "Aisle 4": { "description": "Accessories: Ethnic Bags, Jewellery, Juttis and Kolhapuris", "directions": "First floor right" }
     }
   },
   {
@@ -125,9 +125,9 @@
     },
     "phone": "+91-98100-12345",
     "aisleMap": {
-      "Aisle 1": "Main floor left — Women's Fusion Kurtas and Western Dresses",
-      "Aisle 2": "Main floor right — Women's Tops, Palazzos and Co-ord Sets",
-      "Aisle 3": "Rear wall — Accessories: Bags, Jewellery and Scarves"
+      "Aisle 1": { "description": "Women's Fusion Kurtas and Western Dresses", "directions": "Main floor left" },
+      "Aisle 2": { "description": "Women's Tops, Palazzos and Co-ord Sets", "directions": "Main floor right" },
+      "Aisle 3": { "description": "Accessories: Bags, Jewellery and Scarves", "directions": "Rear wall" }
     }
   },
   {
@@ -148,9 +148,9 @@
     },
     "phone": "+91-11-24617734",
     "aisleMap": {
-      "Aisle 1": "Entrance display — Curated Women's Dresses, Blouses and Co-ords",
-      "Aisle 2": "Central racks — Women's Ethnic: Kurtas and Salwar Sets",
-      "Aisle 3": "Wall shelves — Accessories: Bags, Jewellery, Sunglasses and Footwear"
+      "Aisle 1": { "description": "Curated Women's Dresses, Blouses and Co-ords", "directions": "Entrance display" },
+      "Aisle 2": { "description": "Women's Ethnic: Kurtas and Salwar Sets", "directions": "Central racks" },
+      "Aisle 3": { "description": "Accessories: Bags, Jewellery, Sunglasses and Footwear", "directions": "Wall shelves" }
     }
   }
 ]

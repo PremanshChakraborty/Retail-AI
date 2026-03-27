@@ -1,0 +1,51 @@
+{
+  "version": "52.0.0",
+  "files": {
+    "953dbf67988dbbf42dc40566ebed1af8ca191a6b39a0d0070d927edf8abaa191": {
+      "displayName": "OrchestratorFn/Code",
+      "source": {
+        "path": "asset.953dbf67988dbbf42dc40566ebed1af8ca191a6b39a0d0070d927edf8abaa191",
+        "packaging": "zip"
+      },
+      "destinations": {
+        "084644920232-us-east-1-bc731b7e": {
+          "bucketName": "cdk-hnb659fds-assets-084644920232-us-east-1",
+          "objectKey": "953dbf67988dbbf42dc40566ebed1af8ca191a6b39a0d0070d927edf8abaa191.zip",
+          "region": "us-east-1",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::084644920232:role/cdk-hnb659fds-file-publishing-role-084644920232-us-east-1"
+        }
+      }
+    },
+    "3d26ddbf4c8deac9938616b5991f70ae66673ec3d8c43c1b3557b8c68edd880b": {
+      "displayName": "ProfileApiFn/Code",
+      "source": {
+        "path": "asset.3d26ddbf4c8deac9938616b5991f70ae66673ec3d8c43c1b3557b8c68edd880b",
+        "packaging": "zip"
+      },
+      "destinations": {
+        "084644920232-us-east-1-e342f033": {
+          "bucketName": "cdk-hnb659fds-assets-084644920232-us-east-1",
+          "objectKey": "3d26ddbf4c8deac9938616b5991f70ae66673ec3d8c43c1b3557b8c68edd880b.zip",
+          "region": "us-east-1",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::084644920232:role/cdk-hnb659fds-file-publishing-role-084644920232-us-east-1"
+        }
+      }
+    },
+    "d9169bd664404490545781384726eaf5e7f18e703a4b2c44e0176a1593a6c2dc": {
+      "displayName": "RetailAiStack Template",
+      "source": {
+        "path": "RetailAiStack.template.json",
+        "packaging": "file"
+      },
+      "destinations": {
+        "084644920232-us-east-1-172bfe74": {
+          "bucketName": "cdk-hnb659fds-assets-084644920232-us-east-1",
+          "objectKey": "d9169bd664404490545781384726eaf5e7f18e703a4b2c44e0176a1593a6c2dc.json",
+          "region": "us-east-1",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::084644920232:role/cdk-hnb659fds-file-publishing-role-084644920232-us-east-1"
+        }
+      }
+    }
+  },
+  "dockerImages": {}
+}

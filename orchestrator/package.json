@@ -17,6 +17,7 @@
     "@langchain/core": "^0.3.0",
     "@langchain/langgraph": "^0.2.0",
     "@pinecone-database/pinecone": "^3.0.0",
+    "aws-jwt-verify": "^5.1.1",
     "uuid": "^9.0.1",
     "zod": "^4.3.6"
   },
@@ -24,6 +25,9 @@
     "@types/aws-lambda": "^8.10.145",
     "@types/node": "^20.14.0",
     "@types/uuid": "^9.0.8",
+    "aws-cdk": "^2.1112.0",
+    "aws-cdk-lib": "^2.244.0",
+    "constructs": "^10.5.1",
     "esbuild": "^0.21.5",
     "ts-node": "^10.9.2",
     "typescript": "^5.5.0"

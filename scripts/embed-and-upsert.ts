@@ -72,15 +72,16 @@ const EMBEDDING_DIM    = 1024;
 
 // ---------- Types ----------
 interface Product {
-  productId: string;
-  name: string;
-  category: string;
+  productId:   string;
+  name:        string;
+  category:    string;
   subCategory: string;
   description: string;
-  price: number;
-  sizes?: string[];
-  colors?: string[];
-  tags?: string[];
+  price:       number;
+  imageUrl?:   string;
+  sizes?:      string[];
+  colors?:     string[];
+  tags?:       string[];
 }
 
 // ---------- Helpers ----------
@@ -205,14 +206,15 @@ async function main() {
           id: product.productId,
           values: embedding,
           metadata: {
-            productId: product.productId,
-            name: product.name,
-            category: product.category,
+            productId:   product.productId,
+            name:        product.name,
+            category:    product.category,
             subCategory: product.subCategory,
-            price: product.price,
-            tags: product.tags ?? [],
-            colors: product.colors ?? [],
-            sizes: product.sizes ?? [],
+            price:       product.price,
+            imageUrl:    product.imageUrl ?? "",
+            tags:        product.tags   ?? [],
+            colors:      product.colors ?? [],
+            sizes:       product.sizes  ?? [],
           },
         });
 

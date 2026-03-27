@@ -8,9 +8,14 @@ import { BaseMessage } from "@langchain/core/messages";
 // ── Supporting types ───────────────────────────────────────────────────────
 
 export interface ChatMessage {
-  role:    "user" | "assistant";
-  content: string;
-  ts:      string;
+  role:       "user" | "assistant" | "event";
+  type?:      "mode_switch";          // present when role === "event"
+  content:    string;
+  products?:  ProductCard[];          // present on assistant turns that returned suggestions
+  mode?:      "app" | "store";
+  storeId?:   string;
+  storeName?: string;
+  ts:         string;
 }
 
 export interface RetrievedProduct {
@@ -36,7 +41,13 @@ export interface ProductCard {
 // ── LangGraph state annotation ─────────────────────────────────────────────
 
 export const StateAnnotation = Annotation.Root({
-  // Input
+  // ── Auth ──────────────────────────────────────────────────────────────────
+  userId: Annotation<string>({
+    default: () => "",
+    reducer:  (_, next) => next,
+  }),
+
+  // ── Input ─────────────────────────────────────────────────────────────────
   sessionId: Annotation<string>({
     default: () => "",
     reducer:  (_, next) => next,
@@ -46,36 +57,48 @@ export const StateAnnotation = Annotation.Root({
     reducer:  (_, next) => next,
   }),
 
-  // Loaded from DynamoDB
+  // ── Mode switch ───────────────────────────────────────────────────────────
+  // Set to true by inputNode when request type === "mode_switch"
+  isModeSwitch: Annotation<boolean>({
+    default: () => false,
+    reducer:  (_, next) => next,
+  }),
+  requestedMode:      Annotation<"app" | "store" | null>({ default: () => null, reducer: (_, next) => next }),
+  requestedStoreId:   Annotation<string | null>({ default: () => null, reducer: (_, next) => next }),
+  requestedStoreName: Annotation<string | null>({ default: () => null, reducer: (_, next) => next }),
+
+  // ── Loaded from DynamoDB session ──────────────────────────────────────────
   sessionHistory: Annotation<ChatMessage[]>({
     default: () => [],
     reducer:  (_, next) => next,
   }),
+  currentMode: Annotation<"app" | "store">({
+    default: () => "app",
+    reducer:  (_, next) => next,
+  }),
+  currentStoreId:   Annotation<string | null>({ default: () => null, reducer: (_, next) => next }),
+  currentStoreName: Annotation<string | null>({ default: () => null, reducer: (_, next) => next }),
 
-  // Agent loop — tracks the ongoing LLM + tool call conversation for this request.
-  // Appended to by each node, then discarded after the request completes.
+  // ── Agent loop ────────────────────────────────────────────────────────────
   agentMessages: Annotation<BaseMessage[]>({
     default: () => [],
-    reducer:  (current, next) => current.concat(next), // accumulate messages through the loop
+    reducer:  (current, next) => current.concat(next),
   }),
-
-  // Guards against infinite tool-call loops
   iterationCount: Annotation<number>({
     default: () => 0,
     reducer:  (current, next) => current + next,
   }),
 
-  // Accumulated from all search_products tool calls in this request
+  // ── RAG results ───────────────────────────────────────────────────────────
   retrievedProducts: Annotation<RetrievedProduct[]>({
     default: () => [],
     reducer:  (current, next) => {
-      // De-duplicate by productId so repeated searches don't inflate the list
       const seen = new Set(current.map(p => p.productId));
       return current.concat(next.filter(p => !seen.has(p.productId)));
     },
   }),
 
-  // Final structured output (set when LLM calls structured_response tool)
+  // ── Structured LLM output ─────────────────────────────────────────────────
   responseText: Annotation<string>({
     default: () => "",
     reducer:  (_, next) => next,
@@ -89,7 +112,7 @@ export const StateAnnotation = Annotation.Root({
     reducer:  (_, next) => next,
   }),
 
-  // Error
+  // ── Error ─────────────────────────────────────────────────────────────────
   error: Annotation<string | null>({
     default: () => null,
     reducer:  (_, next) => next,
@@ -97,4 +120,3 @@ export const StateAnnotation = Annotation.Root({
 });
 
 export type OrchestratorState = typeof StateAnnotation.State;
-
